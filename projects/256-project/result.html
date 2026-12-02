@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Result — 256 Project</title>
+
+    <link rel="stylesheet"
+          href="../../assets/css/styles.css">
+</head>
+
+<body class="subpage result-page">
+
+    <!-- HEADER -->
+    <header class="detail-header">
+
+        <a class="wordmark" href="../../index.html">
+            L/A<span>.</span>
+        </a>
+
+        <span>PROJECT 01 / RESULT</span>
+
+        <a class="back-link" href="index.html">
+            ← 256 PROJECT
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- ========================================
+             01. RESULT INTRODUCTION
+             LEFT: MAIN GIF
+             RIGHT: PROJECT DESCRIPTION
+        ========================================= -->
+
+        <section class="subpage-main result-intro">
+
+            <!-- LEFT: MAIN GIF IMAGE -->
+            <div class="result-intro-art">
+
+                <img
+                    src="../../assets/images/Thesis_256_Scans_GIF.gif"
+                    alt="256 Project — More Red, Please"
+                    class="result-intro-gif"
+                >
+
+            </div>
+
+
+           
+<!-- RIGHT: PROJECT INFORMATION + DESCRIPTION -->
+<div class="subpage-copy">
+
+    <!-- PROJECT INFORMATION BOX -->
+    <div class="result-note">
+        <span>PROJECT 01</span>
+        <strong>256 PROJECT</strong>
+        <span>BOOK DESIGN / 2026</span>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <p class="lead">
+        The final outcome is an image book
+        that lets color carry the narrative.
+    </p>
+
+    <p>
+        By arranging red images into a sequence,
+        the book creates connections between
+        objects, people, and moments that might
+        otherwise feel unrelated. The page
+        becomes a space to notice repetition,
+        contrast, and the emotional associations
+        that accumulate around a color.
+    </p>
+
+    <p>
+        This project helped me understand the
+        archive as an active way of thinking:
+        collecting is only the beginning.
+        The meaning also comes from the
+        relationships created between the
+        things collected.
+    </p>
+
+</div>
+
+
+        </section>
+
+
+        <!-- ========================================
+             02. INTERACTIVE IMAGE GALLERY
+             31 IMAGES
+        ========================================= -->
+
+        <section class="result-gallery">
+
+            <div class="result-section-heading">
+
+                <p class="eyebrow">
+                    01 / IMAGE GALLERY
+                </p>
+
+                <span>31 IMAGES</span>
+
+            </div>
+
+
+            <!-- LARGE IMAGE VIEWER -->
+            <div class="gallery-viewer">
+
+                <div
+                    id="galleryDisplay"
+                    class="gallery-display"
+                    role="img"
+                    aria-label="Gallery image 1"
+                >
+
+                    <span id="galleryPlaceholder">
+                        IMAGE 01
+                    </span>
+
+                    <img
+                        id="galleryImage"
+                        alt="256 Project gallery image"
+                        hidden
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PREVIOUS / NEXT CONTROLS -->
+            <div class="gallery-controls">
+
+                <button
+                    id="galleryPrev"
+                    class="gallery-arrow"
+                    type="button"
+                    aria-label="Previous image"
+                >
+                    ← PREV
+                </button>
+
+                <span
+                    id="galleryCounter"
+                    class="gallery-counter"
+                    aria-live="polite"
+                >
+                    01 / 31
+                </span>
+
+                <button
+                    id="galleryNext"
+                    class="gallery-arrow"
+                    type="button"
+                    aria-label="Next image"
+                >
+                    NEXT →
+                </button>
+
+            </div>
+
+
+            <!-- ALL 31 THUMBNAILS -->
+            <div class="thumbnail-heading">
+
+                <span>ALL IMAGES</span>
+                <span>SELECT TO VIEW</span>
+
+            </div>
+
+            <div
+                id="galleryThumbnails"
+                class="gallery-thumbnails"
+                aria-label="Gallery thumbnails"
+            ></div>
+
+
+            <!-- RETURN LINK -->
+            <a
+                class="next-page"
+                href="../../index.html"
+            >
+                RETURN TO ARCHIVE
+                <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         03. GALLERY JAVASCRIPT
+    ========================================= -->
+
+    <script>
+        const galleryPhotos = [
+    {
+        "label": "Front cover",
+        "src": "../../assets/images/256-scans/front-cover.jpg",
+        "thumb": "../../assets/images/256-scans/front-cover-thumb.jpg",
+        "width": 1172,
+        "height": 2078
+    },
+    {
+        "label": "Spread 1",
+        "src": "../../assets/images/256-scans/spread-1.jpg",
+        "thumb": "../../assets/images/256-scans/spread-1-thumb.jpg",
+        "width": 2406,
+        "height": 2078
+    },
+    {
+        "label": "Spread 2",
+        "src": "../../assets/images/256-scans/spread-2.jpg",
+        "thumb": "../../assets/images/256-scans/spread-2-thumb.jpg",
+        "width": 2345,
+        "height": 2078
+    },
+    {
+        "label": "Spread 3",
+        "src": "../../assets/images/256-scans/spread-3.jpg",
+        "thumb": "../../assets/images/256-scans/spread-3-thumb.jpg",
+        "width": 2345,
+        "height": 2078
+    },
+    {
+        "label": "Spread 4",
+        "src": "../../assets/images/256-scans/spread-4.jpg",
+        "thumb": "../../assets/images/256-scans/spread-4-thumb.jpg",
+        "width": 2345,
+        "height": 2078
+    },
+    {
+        "label": "Spread 5",
+        "src": "../../assets/images/256-scans/spread-5.jpg",
+        "thumb": "../../assets/images/256-scans/spread-5-thumb.jpg",
+        "width": 2345,
+        "height": 2078
+    },
+    {
+        "label": "Spread 6",
+        "src": "../../assets/images/256-scans/spread-6.jpg",
+        "thumb": "../../assets/images/256-scans/spread-6-thumb.jpg",
+        "width": 2345,
+        "height": 2078
+    },
+    {
+        "label": "Spread 7",
+        "src": "../../assets/images/256-scans/spread-7.jpg",
+        "thumb": "../../assets/images/256-scans/spread-7-thumb.jpg",
+        "width": 2345,
+        "height": 2078
+    },
+    {
+        "label": "Spread 8",
+        "src": "../../assets/images/256-scans/spread-8.jpg",
+        "thumb": "../../assets/images/256-scans/spread-8-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 9",
+        "src": "../../assets/images/256-scans/spread-9.jpg",
+        "thumb": "../../assets/images/256-scans/spread-9-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 10",
+        "src": "../../assets/images/256-scans/spread-10.jpg",
+        "thumb": "../../assets/images/256-scans/spread-10-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 11",
+        "src": "../../assets/images/256-scans/spread-11.jpg",
+        "thumb": "../../assets/images/256-scans/spread-11-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 12",
+        "src": "../../assets/images/256-scans/spread-12.jpg",
+        "thumb": "../../assets/images/256-scans/spread-12-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 13",
+        "src": "../../assets/images/256-scans/spread-13.jpg",
+        "thumb": "../../assets/images/256-scans/spread-13-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 14",
+        "src": "../../assets/images/256-scans/spread-14.jpg",
+        "thumb": "../../assets/images/256-scans/spread-14-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 15",
+        "src": "../../assets/images/256-scans/spread-15.jpg",
+        "thumb": "../../assets/images/256-scans/spread-15-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 16",
+        "src": "../../assets/images/256-scans/spread-16.jpg",
+        "thumb": "../../assets/images/256-scans/spread-16-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 17",
+        "src": "../../assets/images/256-scans/spread-17.jpg",
+        "thumb": "../../assets/images/256-scans/spread-17-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 18",
+        "src": "../../assets/images/256-scans/spread-18.jpg",
+        "thumb": "../../assets/images/256-scans/spread-18-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 19",
+        "src": "../../assets/images/256-scans/spread-19.jpg",
+        "thumb": "../../assets/images/256-scans/spread-19-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 20",
+        "src": "../../assets/images/256-scans/spread-20.jpg",
+        "thumb": "../../assets/images/256-scans/spread-20-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 21",
+        "src": "../../assets/images/256-scans/spread-21.jpg",
+        "thumb": "../../assets/images/256-scans/spread-21-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 22",
+        "src": "../../assets/images/256-scans/spread-22.jpg",
+        "thumb": "../../assets/images/256-scans/spread-22-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 23",
+        "src": "../../assets/images/256-scans/spread-23.jpg",
+        "thumb": "../../assets/images/256-scans/spread-23-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 24",
+        "src": "../../assets/images/256-scans/spread-24.jpg",
+        "thumb": "../../assets/images/256-scans/spread-24-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 25",
+        "src": "../../assets/images/256-scans/spread-25.jpg",
+        "thumb": "../../assets/images/256-scans/spread-25-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 26",
+        "src": "../../assets/images/256-scans/spread-26.jpg",
+        "thumb": "../../assets/images/256-scans/spread-26-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 27",
+        "src": "../../assets/images/256-scans/spread-27.jpg",
+        "thumb": "../../assets/images/256-scans/spread-27-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 28",
+        "src": "../../assets/images/256-scans/spread-28.jpg",
+        "thumb": "../../assets/images/256-scans/spread-28-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Spread 29",
+        "src": "../../assets/images/256-scans/spread-29.jpg",
+        "thumb": "../../assets/images/256-scans/spread-29-thumb.jpg",
+        "width": 2369,
+        "height": 2078
+    },
+    {
+        "label": "Back cover",
+        "src": "../../assets/images/256-scans/back-cover.jpg",
+        "thumb": "../../assets/images/256-scans/back-cover-thumb.jpg",
+        "width": 1172,
+        "height": 2078
+    }
+];
+        let currentImage = 0;
+        const display = document.getElementById("galleryDisplay");
+        const image = document.getElementById("galleryImage");
+        const placeholder = document.getElementById("galleryPlaceholder");
+        const counter = document.getElementById("galleryCounter");
+        const thumbnails = document.getElementById("galleryThumbnails");
+        const buttons = galleryPhotos.map((photo, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "gallery-thumbnail";
+            button.title = photo.label;
+            button.setAttribute("aria-label", `View ${photo.label}`);
+            button.style.setProperty("--scan-ratio", `${photo.width} / ${photo.height}`);
+            const thumb = document.createElement("img");
+            thumb.src = photo.thumb;
+            thumb.alt = "";
+            thumb.width = photo.width;
+            thumb.height = photo.height;
+            thumb.loading = "lazy";
+            button.appendChild(thumb);
+            button.addEventListener("click", () => showImage(index));
+            thumbnails.appendChild(button);
+            return button;
+        });
+
+        function showImage(index) {
+            currentImage = (index + galleryPhotos.length) % galleryPhotos.length;
+            const photo = galleryPhotos[currentImage];
+            image.src = photo.src;
+            image.alt = `256 Project — ${photo.label}`;
+            display.setAttribute("aria-label", image.alt);
+            image.hidden = false;
+            placeholder.hidden = true;
+            counter.textContent = `${String(currentImage + 1).padStart(2, "0")} / ${galleryPhotos.length}`;
+            buttons.forEach((button, i) => {
+                const selected = i === currentImage;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", String(selected));
+            });
+            const stripRect = thumbnails.getBoundingClientRect();
+            const selectedRect = buttons[currentImage].getBoundingClientRect();
+            if (selectedRect.left < stripRect.left) {
+                thumbnails.scrollBy({ left: selectedRect.left - stripRect.left - 2, behavior: "smooth" });
+            } else if (selectedRect.right > stripRect.right) {
+                thumbnails.scrollBy({ left: selectedRect.right - stripRect.right + 2, behavior: "smooth" });
+            }
+        }
+        document.getElementById("galleryPrev").addEventListener("click", () => showImage(currentImage - 1));
+        document.getElementById("galleryNext").addEventListener("click", () => showImage(currentImage + 1));
+        showImage(0);
+    </script>
+
+</body>
+</html>

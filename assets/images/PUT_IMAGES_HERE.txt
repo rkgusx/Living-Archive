@@ -1,0 +1,1 @@
+Place your PNG icons, book images, and other shared visual assets in this folder.

@@ -1,0 +1,1499 @@
+
+/* ==================================================
+   01. FONTS & GLOBAL SETTINGS
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #080808;
+    --paper: #f5f4ef;
+    --line: rgba(8, 8, 8, .18);
+    --mono: "DM Mono", monospace;
+    --sans: "Manrope", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--sans);
+    color: var(--ink);
+}
+
+body {
+    background: #111;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   02. HOME PAGE — MAIN LAYOUT
+================================================== */
+
+.home-page {
+    height: 100vh;
+    overflow: hidden;
+    background: #111;
+    padding: clamp(16px, 4vw, 58px);
+    display: grid;
+    place-items: center;
+}
+
+.archive-shell {
+    width: min(1400px, 100%);
+    height: min(760px, calc(100vh - clamp(32px, 8vw, 116px)));
+    min-height: 510px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--paper);
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   03. HOME PAGE — LEFT INTRO PANEL
+================================================== */
+
+.intro-panel {
+    padding: clamp(22px, 3vw, 48px);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    background: #f8f7f3;
+}
+
+.intro-top,
+.intro-footer,
+.panel-heading,
+.panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font: 10px var(--mono);
+    letter-spacing: .04em;
+}
+
+.eyebrow {
+    font: 10px var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.intro-top .eyebrow {
+    margin: 0;
+}
+
+.year-stamp {
+    white-space: nowrap;
+}
+
+.intro-panel h1 {
+    font-size: clamp(62px, 8.2vw, 138px);
+    letter-spacing: -.095em;
+    line-height: .78;
+    margin: clamp(52px, 9vh, 105px) 0 0;
+    font-weight: 700;
+}
+
+.period,
+.wordmark span {
+    color: #f04b22;
+}
+
+.intro-bottom {
+    margin-top: auto;
+    max-width: 440px;
+}
+
+.intro-bottom h2 {
+    font-size: clamp(15px, 1.5vw, 21px);
+    letter-spacing: -.04em;
+    margin: 0 0 12px;
+}
+
+.intro-bottom p {
+    font-size: clamp(11px, 1vw, 13px);
+    line-height: 1.7;
+    max-width: 380px;
+    margin: 0 0 13px;
+}
+
+.intro-bottom .small-note {
+    font: 10px var(--mono);
+    opacity: .58;
+}
+
+.intro-footer {
+    margin-top: 35px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    font-size: 9px;
+}
+
+.scroll-cue {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.scroll-dot {
+    height: 6px;
+    width: 6px;
+    background: #f04b22;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 1.6s infinite;
+}
+
+
+/* ==================================================
+   04. HOME PAGE — RIGHT PROJECT PANEL
+================================================== */
+
+.projects-panel {
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #111 transparent;
+    background: #ddd9ce;
+    position: relative;
+}
+
+.panel-heading,
+.panel-footer {
+    height: 38px;
+    padding: 0 14px;
+    background: var(--paper);
+    font-size: 9px;
+}
+
+.panel-heading {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-footer {
+    height: 34px;
+    border-top: 1px solid var(--line);
+}
+
+
+/* ==================================================
+   05. PROJECT GRID & TILES
+================================================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(210px, 1fr);
+}
+
+.project-tile {
+    position: relative;
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    transition: filter .3s ease;
+}
+
+.project-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background .3s ease;
+    z-index: -1;
+}
+
+/* Project background colors */
+
+.tile-256 {
+    background: #f04b22;
+}
+
+.tile-two {
+    background: #f4b82e;
+}
+
+.tile-three {
+    background: #d9d7ca;
+}
+
+.tile-four {
+    background: #4162c7;
+    color: #080808;
+}
+
+.tile-five {
+    background: #65745b;
+}
+
+.tile-six {
+    background: #ce9c99;
+}
+
+.tile-index {
+    position: absolute;
+    top: 13px;
+    left: 14px;
+    font: 9px var(--mono);
+    letter-spacing: .04em;
+    opacity: .7;
+}
+
+
+/* ==================================================
+   06. PROJECT TILE ICONS
+================================================== */
+
+.tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        transform .5s cubic-bezier(.2, .8, .2, 1),
+        opacity .25s ease;
+}
+
+/* Red icon */
+
+.icon-red {
+    width: 65px;
+    height: 65px;
+    position: relative;
+    transform: rotate(-10deg);
+}
+
+.icon-red::before {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-left: 9px solid #080808;
+    border-bottom: 9px solid #080808;
+    left: 7px;
+    bottom: 4px;
+}
+
+.icon-red::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 44px;
+    background: #080808;
+    left: 25px;
+    top: 0;
+    box-shadow: 19px 13px 0 -1px #080808;
+}
+
+/* Circle icon */
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #080808;
+}
+
+/* Steps icon */
+
+.icon-steps {
+    height: 58px;
+    align-items: flex-end;
+    gap: 0;
+}
+
+.icon-steps i {
+    display: block;
+    background: #080808;
+    width: 25px;
+    height: 16px;
+}
+
+.icon-steps i:nth-child(2) {
+    height: 31px;
+}
+
+.icon-steps i:nth-child(3) {
+    height: 45px;
+}
+
+/* Loop icon */
+
+.icon-loop {
+    font-size: 70px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.12em;
+    transform: rotate(90deg);
+    -webkit-text-stroke: 3px #080808;
+    color: transparent;
+}
+
+/* Arch icon */
+
+.icon-arch {
+    height: 60px;
+    width: 60px;
+    border: 6px solid #080808;
+    border-bottom: 0;
+    border-radius: 45px 45px 0 0;
+    position: relative;
+}
+
+.icon-arch::after {
+    content: "";
+    position: absolute;
+    inset: 9px 9px 0;
+    border: 5px solid #080808;
+    border-bottom: 0;
+    border-radius: 32px 32px 0 0;
+}
+
+/* Dots icon */
+
+.icon-dots {
+    display: flex;
+    gap: 9px;
+    transform: rotate(-30deg);
+}
+
+.icon-dots i {
+    width: 10px;
+    height: 10px;
+    background: #080808;
+    border-radius: 50%;
+    align-self: flex-start;
+}
+
+.icon-dots i:nth-child(even) {
+    margin-top: 18px;
+}
+
+
+/* ==================================================
+   07. PROJECT TILE TEXT & HOVER
+================================================== */
+
+.tile-title {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(17px, 2vw, 27px);
+    font-weight: 700;
+    letter-spacing: -.06em;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+        opacity .25s ease,
+        transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.tile-title span {
+    font-size: 17px;
+}
+
+.project-tile:hover .tile-icon,
+.project-tile:focus-visible .tile-icon {
+    transform: scale(.72) translateY(-14px);
+    opacity: .22;
+}
+
+.project-tile:hover .tile-title,
+.project-tile:focus-visible .tile-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-tile:hover::after {
+    background: rgba(255, 255, 255, .08);
+}
+
+.project-tile:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -5px;
+}
+
+
+/* ==================================================
+   08. TOAST MESSAGE
+================================================== */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 15px);
+    opacity: 0;
+    pointer-events: none;
+    background: #f8f7f3;
+    color: #080808;
+    padding: 12px 18px;
+    font: 11px var(--mono);
+    transition:
+        opacity .2s,
+        transform .2s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* ==================================================
+   09. PROJECT DETAIL PAGE
+================================================== */
+
+.detail-page,
+.subpage {
+    min-height: 100vh;
+    background: var(--paper);
+    padding: 0 clamp(20px, 5vw, 76px);
+}
+
+.detail-header {
+    height: 66px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font: 10px var(--mono);
+    letter-spacing: .04em;
+}
+
+.wordmark {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -.1em;
+}
+
+.back-link {
+    white-space: nowrap;
+}
+
+.detail-main {
+    max-width: 1240px;
+    margin: auto;
+}
+
+.detail-hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 5vw;
+    align-items: center;
+    padding: clamp(45px, 8vh, 100px) 0 70px;
+}
+
+.hero-copy .eyebrow {
+    margin: 0 0 28px;
+}
+
+.hero-copy h1,
+.subpage-main h1 {
+    font-size: clamp(64px, 11vw, 150px);
+    letter-spacing: -.1em;
+    line-height: .8;
+    margin: 0;
+    font-weight: 700;
+}
+
+.hero-copy h1 em,
+.subpage-main h1 em {
+    font-weight: 400;
+    font-family: Georgia, serif;
+    letter-spacing: -.09em;
+}
+
+.hero-description {
+    max-width: 390px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 35px;
+}
+
+
+/* ==================================================
+   10. 256 PROJECT — MAIN ARTWORK
+================================================== */
+
+/* Original red artwork container */
+
+.red-art {
+    height: clamp(260px, 34vw, 440px);
+    background: #e74420;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+/* Original decorative sheets */
+
+.red-art-sheet {
+    position: absolute;
+    width: 46%;
+    height: 76%;
+    box-shadow: 0 15px 35px #541d1833;
+}
+
+.sheet-one {
+    background: #8f1e18;
+    transform: rotate(-13deg) translate(-18px, 12px);
+}
+
+.sheet-two {
+    background: #f5e9d9;
+    transform: rotate(7deg) translate(12px, 3px);
+}
+
+.sheet-three {
+    background: #c82d1b;
+    transform: rotate(17deg) translate(28px, 15px);
+}
+
+.red-art span {
+    z-index: 1;
+    font-size: clamp(60px, 10vw, 120px);
+    font-weight: 800;
+    letter-spacing: -.1em;
+    color: #080808;
+    mix-blend-mode: multiply;
+}
+
+/* New GIF image */
+
+.project-main-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ==================================================
+   11. DETAIL PAGE — NAVIGATION
+================================================== */
+
+.detail-navigation {
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+}
+
+.detail-navigation > p {
+    font: 10px var(--mono);
+    letter-spacing: .06em;
+}
+
+.detail-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.detail-links a {
+    padding: 18px 15px;
+    border: 1px solid var(--line);
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition:
+        background .25s,
+        color .25s,
+        transform .25s;
+}
+
+.detail-links a:hover {
+    background: #080808;
+    color: var(--paper);
+    transform: translateY(-4px);
+}
+
+.detail-links a > span {
+    font: 10px var(--mono);
+}
+
+.detail-links strong {
+    font-size: clamp(24px, 3vw, 38px);
+    letter-spacing: -.07em;
+    margin-top: 13px;
+}
+
+.detail-links small {
+    font: 9px var(--mono);
+    margin-top: 8px;
+    opacity: .7;
+}
+
+.detail-links b {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-weight: 400;
+}
+
+.detail-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+    margin-top: 45px;
+    font: 9px var(--mono);
+}
+
+
+/* ==================================================
+   12. ABOUT / PROCESS / RESULT PAGES
+================================================== */
+
+.subpage-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    padding: clamp(60px, 12vh, 140px) 0;
+}
+
+.subpage-main > .eyebrow {
+    grid-column: 1 / -1;
+    margin: 0 0 -35px;
+}
+
+.subpage-main h1 {
+    font-size: clamp(70px, 10vw, 130px);
+}
+
+.subpage-copy {
+    max-width: 500px;
+}
+
+.subpage-copy p {
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.subpage-copy .lead {
+    font-size: 21px;
+    line-height: 1.45;
+    letter-spacing: -.04em;
+    margin-top: 0;
+}
+
+.keyword-row,
+.process-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0;
+}
+
+.keyword-row span,
+.process-tags span {
+    font: 9px var(--mono);
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+}
+
+.next-page {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+    margin-top: 45px;
+    font: 10px var(--mono);
+}
+
+.next-page span {
+    font-size: 16px;
+}
+
+.result-note {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    padding: 18px;
+    margin-top: 30px;
+    font: 9px var(--mono);
+}
+
+.result-note strong {
+    font: 700 15px var(--sans);
+    letter-spacing: -.04em;
+}
+
+
+/* ==================================================
+   13. ANIMATIONS
+================================================== */
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .35;
+        transform: scale(.7);
+    }
+}
+
+
+/* ==================================================
+   14. LARGE DESKTOP SCREENS
+================================================== */
+
+@media (min-width: 1500px) {
+
+    .project-grid {
+        grid-auto-rows: 260px;
+    }
+
+}
+
+
+/* ==================================================
+   15. MOBILE / TABLET SCREENS
+================================================== */
+
+@media (max-width: 760px) {
+
+    .home-page {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+        padding: 14px;
+    }
+
+    .archive-shell {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .intro-panel {
+        min-height: 510px;
+    }
+
+    .intro-panel h1 {
+        font-size: clamp(68px, 18vw, 110px);
+        margin-top: 60px;
+    }
+
+    .intro-bottom {
+        margin-top: 65px;
+    }
+
+    .projects-panel {
+        height: 68vh;
+        min-height: 420px;
+    }
+
+    .project-grid {
+        grid-auto-rows: clamp(165px, 48vw, 240px);
+    }
+
+    .project-tile {
+        min-height: 165px;
+    }
+
+    .tile-title {
+        font-size: 18px;
+    }
+
+    .detail-page,
+    .subpage {
+        padding: 0 20px;
+    }
+
+    .detail-header {
+        font-size: 8px;
+    }
+
+    .detail-hero {
+        grid-template-columns: 1fr;
+        padding: 48px 0;
+    }
+
+    .red-art {
+        height: 280px;
+    }
+
+    .detail-links {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-links a {
+        min-height: 120px;
+    }
+
+    .detail-footer {
+        font-size: 8px;
+    }
+
+    .subpage-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 60px 0;
+    }
+
+    .subpage-main > .eyebrow {
+        margin: 0 0 -15px;
+    }
+
+    .subpage-main h1 {
+        font-size: clamp(72px, 19vw, 120px);
+    }
+
+}
+
+
+/* ==================================================
+   16. ACCESSIBILITY — REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ==================================================
+   17. PROCESS PAGE — IMAGE GALLERY
+================================================== */
+
+.process-gallery {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 0 100px;
+}
+
+/* Gallery heading */
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin-bottom: 30px;
+}
+
+.gallery-heading .eyebrow {
+    margin: 0;
+}
+
+.gallery-heading > span {
+    font: 10px var(--mono);
+}
+
+/* 3 columns × 1 row */
+
+.process-image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Each image */
+
+.process-image-item {
+    min-width: 0;
+}
+
+.process-placeholder {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #d7d4ce;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Different placeholder colors */
+
+.process-image-item:nth-child(2)
+.process-placeholder {
+    background: #c4c1bb;
+}
+
+.process-image-item:nth-child(3)
+.process-placeholder {
+    background: #aaa7a1;
+}
+
+/* Placeholder text */
+
+.process-placeholder span {
+    font: 11px var(--mono);
+    letter-spacing: .08em;
+    color: #55534f;
+}
+
+/* Image captions */
+
+.process-image-item > p {
+    font: 10px var(--mono);
+    letter-spacing: .04em;
+    margin: 14px 0 0;
+}
+
+/* Next page link */
+
+.process-gallery .next-page {
+    margin-top: 70px;
+}
+
+
+/* ==================================================
+   18. PROCESS GALLERY — MOBILE
+================================================== */
+
+@media (max-width: 760px) {
+
+    .process-gallery {
+        padding: 30px 0 70px;
+    }
+
+    .process-image-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .process-placeholder {
+        aspect-ratio: 3 / 4;
+    }
+
+}
+
+
+
+
+/* ==================================================
+   19. RESULT PAGE — INTRODUCTION WITH MAIN GIF
+================================================== */
+
+/* Main GIF + Description layout */
+
+.result-page .result-intro {
+    max-width: 1120px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: 2vw;
+    row-gap: 0;
+
+    align-items: start;
+
+    padding: clamp(60px, 12vh, 140px) 0;
+}
+
+/* Main GIF container */
+
+.result-intro-art {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    background: transparent;
+    overflow: hidden;
+}
+
+/* Main GIF */
+
+.result-intro-gif {
+    display: block;
+    width: 90%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Description — right column */
+
+.result-page .result-intro .subpage-copy {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Lead paragraph */
+
+.result-page .result-intro .lead {
+    font-size: 21px;
+    line-height: 1.45;
+    letter-spacing: -.04em;
+    margin-top: 0;
+}
+
+/* Project information box */
+
+.result-page .result-intro .result-note {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 32px;
+}
+
+/* Align main GIF and project information box at top */
+
+.result-page .result-intro-art {
+    align-items: flex-start;
+}
+
+.result-page .result-intro .subpage-copy {
+    align-self: start;
+}
+
+.result-page .result-intro .result-note {
+    margin-top: 0;
+}
+
+
+/* ==================================================
+   20. RESULT PAGE — IMAGE GALLERY
+================================================== */
+
+/* Full-width section and divider */
+
+.result-gallery {
+    width: 100%;
+    max-width: 1120px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    padding-bottom: 100px;
+}
+
+/* Section heading and divider */
+
+.result-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid var(--line);
+
+    padding-top: 18px;
+    margin-bottom: 30px;
+}
+
+.result-section-heading .eyebrow {
+    margin: 0;
+}
+
+.result-section-heading > span {
+    font: 10px var(--mono);
+}
+
+/* Large image viewer — 90% width */
+
+.gallery-viewer {
+    width: 90%;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Large image display */
+
+.gallery-display {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    background: var(--paper);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+}
+
+/* Placeholder image number */
+
+.gallery-display > span {
+    font: 16px var(--mono);
+    letter-spacing: .12em;
+    color: #fff;
+}
+
+/* Actual gallery image */
+
+.gallery-display img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* Hide inactive image or placeholder */
+
+.gallery-display img[hidden],
+.gallery-display span[hidden] {
+    display: none;
+}
+
+
+/* ==================================================
+   21. GALLERY — ARROWS & COUNTER
+================================================== */
+
+/* Controls aligned with gallery image */
+
+.gallery-controls {
+    width: 90%;
+    margin: 18px auto 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+/* Previous and Next buttons */
+
+.gallery-arrow {
+    border: 1px solid var(--line);
+
+    background: transparent;
+    color: var(--ink);
+
+    padding: 13px 20px;
+    font: 11px var(--mono);
+
+    cursor: pointer;
+
+    transition:
+        background .25s,
+        color .25s;
+}
+
+/* Button hover */
+
+.gallery-arrow:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Keyboard focus */
+
+.gallery-arrow:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Image counter */
+
+.gallery-counter {
+    font: 11px var(--mono);
+    letter-spacing: .08em;
+    text-align: center;
+}
+
+
+/* ==================================================
+   22. GALLERY — 31 THUMBNAILS
+================================================== */
+
+/* Thumbnail heading */
+
+.thumbnail-heading {
+    display: flex;
+    justify-content: space-between;
+
+    width: 90%;
+    margin: 45px auto 15px;
+
+    font: 10px var(--mono);
+    letter-spacing: .06em;
+}
+
+/* Horizontal thumbnail strip */
+
+.gallery-thumbnails {
+    width: 90%;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    display: flex;
+    gap: 8px;
+
+    overflow-x: auto;
+
+    padding: 4px 2px 15px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #999 transparent;
+}
+
+/* Individual thumbnail */
+
+.gallery-thumbnail {
+    flex: 0 0 auto;
+
+    width: auto;
+    height: 120px;
+    aspect-ratio: var(--scan-ratio, 4 / 3);
+    background: var(--paper);
+
+    border: 2px solid transparent;
+    padding: 0;
+
+    color: #fff;
+    font: 10px var(--mono);
+
+    cursor: pointer;
+    overflow: hidden;
+    opacity: .65;
+
+    transition:
+        opacity .2s,
+        border-color .2s;
+}
+
+/* Actual thumbnail photo */
+
+.gallery-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* Hover state */
+
+.gallery-thumbnail:hover {
+    opacity: 1;
+}
+
+/* Selected thumbnail */
+
+.gallery-thumbnail.active {
+    border-color: var(--ink);
+    opacity: 1;
+}
+
+/* Keyboard focus */
+
+.gallery-thumbnail:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+/* Return link — full section width */
+
+.result-gallery .next-page {
+    width: 100%;
+    margin-top: 70px;
+}
+
+
+/* ==================================================
+   23. RESULT PAGE — MOBILE
+================================================== */
+
+@media (max-width: 760px) {
+
+    .result-page .result-intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 60px 0 70px;
+    }
+
+    /* Keep heading above GIF */
+
+    .result-page .result-intro > .eyebrow {
+        grid-column: 1;
+        margin: 0 0 -15px;
+    }
+
+    /* Center GIF on mobile */
+
+    .result-intro-art {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .result-intro-gif {
+        width: 90%;
+        height: auto;
+    }
+
+    /* Description below GIF */
+
+    .result-page .result-intro .subpage-copy {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Gallery section */
+
+    .result-gallery {
+        width: 100%;
+        max-width: 100%;
+
+        padding-bottom: 70px;
+    }
+
+    /* Use full width on smaller screens */
+
+    .gallery-viewer,
+    .gallery-controls,
+    .thumbnail-heading,
+    .gallery-thumbnails {
+        width: 100%;
+    }
+
+    /* Taller gallery image */
+
+    .gallery-display {
+        aspect-ratio: 3 / 4;
+    }
+
+    /* Smaller navigation buttons */
+
+    .gallery-arrow {
+        padding: 12px 14px;
+        font-size: 10px;
+    }
+
+    /* Smaller thumbnails */
+
+    .gallery-thumbnail {
+        height: 90px;
+    }
+
+    .thumbnail-heading {
+        margin-top: 35px;
+    }
+
+}
+
+/* 24. Compact 256 result gallery — viewport-aware layout */
+.result-page .result-gallery .result-section-heading {
+    padding-top: 12px;
+    margin-bottom: 14px;
+}
+.result-page .result-gallery .gallery-display {
+    aspect-ratio: auto;
+    height: clamp(160px, calc(100vh - 235px), 620px);
+    height: clamp(160px, calc(100dvh - 235px), 620px);
+}
+.result-page .result-gallery .gallery-display img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.result-page .result-gallery .gallery-controls { margin-top: 10px; }
+.result-page .result-gallery .gallery-arrow { padding: 9px 16px; }
+.result-page .result-gallery .thumbnail-heading { margin: 16px auto 6px; }
+.result-page .result-gallery .gallery-thumbnails { padding: 3px 2px 8px; }
+.result-page .result-gallery .gallery-thumbnail { height: 86px; }
+@media (max-width: 760px) {
+    .result-page .result-gallery .gallery-display {
+        height: clamp(120px, calc(100vh - 215px), 520px);
+        height: clamp(120px, calc(100dvh - 215px), 520px);
+    }
+    .result-page .result-gallery .gallery-thumbnail { height: 66px; }
+    .result-page .result-gallery .gallery-arrow { padding: 8px 12px; }
+}
+
+/* 25. Full-bleed home page — no outer frame */
+.home-page {
+    padding: 0;
+    background: var(--paper);
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    overflow: auto;
+}
+.archive-shell {
+    width: 100%;
+    height: 100%;
+    min-height: 510px;
+}
+@media (max-width: 760px) {
+    .home-page { height: auto; min-height: 100dvh; }
+    .archive-shell { height: auto; min-height: 0; }
+}
+
+/* 26. Home project grid fills available height; footer flush to bottom */
+.home-page .projects-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.home-page .panel-heading,
+.home-page .panel-footer {
+    flex-shrink: 0;
+}
+.home-page .panel-footer {
+    justify-content: flex-end;
+}
+@media (min-width: 761px) {
+    .home-page .project-grid {
+        flex: 1 0 auto;
+        grid-auto-rows: minmax(140px, 1fr);
+    }
+    .home-page .project-tile { min-height: 140px; }
+}
+@media (max-width: 760px) {
+    .home-page .projects-panel { height: auto; min-height: 420px; }
+    .home-page .project-grid { flex: 1 0 auto; }
+}
+
+/* Process archive: preserve complete original photographs */
+.process-placeholder.process-photo { background: var(--paper); }
+.process-placeholder.process-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
