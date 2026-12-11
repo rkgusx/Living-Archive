@@ -1,29 +1,16 @@
-LIVING ARCHIVE — PROJECT SUBFOLDER STRUCTURE
+LIVING ARCHIVE — UPDATED WEBSITE
 
-Open index.html in a browser to preview the website.
+Open index.html in a browser, or upload the contents of this folder to your existing static website repository. Keep the folder structure unchanged.
 
-FOLDER STRUCTURE
-index.html
-assets/
-  css/styles.css
-  js/script.js
-  images/
-projects/
-  256-project/
-    index.html
-    about.html
-    process.html
-    result.html
-  (future projects go in their own folders)
+Projects:
+01 — 256 Project (existing pages and images preserved)
+02 — Exercise 2 (still poster, motion video, five mockups, process)
+03 — Thesis Prototype 1 (two A3 posters and three hand-drawn studies)
+04 — Thesis Prototype 2 (Luck Book photograph and 43-image interactive book gallery)
+05–06 — Future project placeholders retained.
 
-All CSS and JavaScript are shared from the assets folder. The 256 Project's four HTML pages live inside projects/256-project/.
+All assets are local, except the original Google Fonts stylesheet and the externally hosted Pinterest GIF on the Exercise 2 References page. If the GIF is unavailable, the page displays a link to the original URL. The Luck Book gallery uses the front cover, 41 full spreads, and back cover (43 images). The remaining supplied single-page JPG exports are preserved in assets/images/thesis-prototype-2/single-page-exports/ but excluded from the main gallery to avoid repeating book content. Original JPGs are preserved; separate thumbnails are generated for the gallery.
 
-ADDING A PROJECT
-1. Create a folder under projects/, for example projects/city-in-neon/.
-2. Put that project's index.html, about.html, process.html, and result.html inside it.
-3. Link the homepage tile to projects/city-in-neon/index.html.
-4. Link shared CSS from that project's pages with href="../../assets/css/styles.css".
-5. Link back to the homepage with href="../../index.html".
-6. Put image assets in assets/images/ or in a project-specific images/ folder.
+The project archive excludes .git, .DS_Store and __MACOSX metadata. Use your existing Git repository to publish updates; do not overwrite its .git folder.
 
-The current project copy and red artwork are starter placeholders and can be replaced with final text and actual images.
+Exercise 2 now includes references.html, linked from the project introduction and Process section. It contains 11 original supplied WebP files and 1 remote GIF organized in four responsive grids.

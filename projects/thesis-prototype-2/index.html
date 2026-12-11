@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Thesis Prototype 2 — Living Archive</title><link rel="stylesheet" href="../../assets/css/styles.css"></head>
+<body class="detail-page result-page archive-project-page"><header class="detail-header"><a class="wordmark" href="../../index.html">L/A<span>.</span></a><span>PROJECT 04 / THESIS PROTOTYPE 2</span><a class="back-link" href="../../index.html">← ALL PROJECTS</a></header>
+<main class="detail-main"><section class="archive-project-hero"><div class="archive-hero-copy"><p class="eyebrow">04 / THESIS PROTOTYPE / 2026</p><h1>Thesis Prototype 2<br><em>Lucky You.</em></h1><div class="subpage-copy"><p class="lead">01. LUCK BOOK — EXPECT IT.</p><div class="process-tags"><span>ANTICIPATION &amp; HOPE</span></div><p>A collection of 41 little fortunes that encourages users to begin their day with positive anticipation.</p><p>By opening a random page, users are invited to embrace uncertainty and imagine the possibility of something good happening.</p></div><nav class="archive-anchor-nav" aria-label="On this page"><a href="#book-gallery">Book Gallery ↘</a></nav></div><div class="archive-hero-art"><img src="../../assets/images/thesis-prototype-2/luck-book-photograph.webp" alt="Photograph of the printed Lucky You book" fetchpriority="high"></div></section><section id="book-gallery" class="result-gallery" tabindex="0" aria-label="Luck Book gallery">
+
+            <div class="result-section-heading">
+
+                <p class="eyebrow">
+                    01 / BOOK GALLERY
+                </p>
+
+                <span>43 IMAGES</span>
+
+            </div>
+
+
+            <!-- LARGE IMAGE VIEWER -->
+            <div class="gallery-viewer">
+
+                <div
+                    id="galleryDisplay"
+                    class="gallery-display"
+                    role="img"
+                    aria-label="Luck Book — Front cover"
+                >
+
+                    <span id="galleryPlaceholder" hidden>
+                        FRONT COVER
+                    </span>
+
+                    <img id="galleryImage" src="../../assets/images/thesis-prototype-2/book/front-cover.jpg" alt="Luck Book — Front cover">
+
+                </div>
+
+            </div>
+
+
+            <!-- PREVIOUS / NEXT CONTROLS -->
+            <div class="gallery-controls">
+
+                <button
+                    id="galleryPrev"
+                    class="gallery-arrow"
+                    type="button"
+                    aria-label="Previous image"
+                >
+                    ← PREV
+                </button>
+
+                <span
+                    id="galleryCounter"
+                    class="gallery-counter"
+                    aria-live="polite"
+                >
+                    01 / 43 — Front cover
+                </span>
+
+                <button
+                    id="galleryNext"
+                    class="gallery-arrow"
+                    type="button"
+                    aria-label="Next image"
+                >
+                    NEXT →
+                </button>
+
+            </div>
+
+
+            <!-- ALL BOOK THUMBNAILS -->
+            <div class="thumbnail-heading">
+
+                <span>ALL IMAGES</span>
+                <span>SELECT TO VIEW</span>
+
+            </div>
+
+            <div
+                id="galleryThumbnails"
+                class="gallery-thumbnails"
+                aria-label="Gallery thumbnails"
+            ></div>
+
+
+            </section><script>const galleryPhotos = [
+  {
+    "label": "Front cover",
+    "src": "../../assets/images/thesis-prototype-2/book/front-cover.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/front-cover-thumb.jpg",
+    "width": 1453,
+    "height": 2480
+  },
+  {
+    "label": "Spread 01",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-01.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-01-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 02",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-02.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-02-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 03",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-03.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-03-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 04",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-04.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-04-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 05",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-05.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-05-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 06",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-06.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-06-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 07",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-07.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-07-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 08",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-08.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-08-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 09",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-09.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-09-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 10",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-10.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-10-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 11",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-11.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-11-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 12",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-12.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-12-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 13",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-13.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-13-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 14",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-14.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-14-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 15",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-15.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-15-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 16",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-16.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-16-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 17",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-17.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-17-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 18",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-18.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-18-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 19",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-19.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-19-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 20",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-20.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-20-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 21",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-21.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-21-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 22",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-22.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-22-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 23",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-23.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-23-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 24",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-24.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-24-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 25",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-25.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-25-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 26",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-26.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-26-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 27",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-27.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-27-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 28",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-28.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-28-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 29",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-29.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-29-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 30",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-30.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-30-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 31",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-31.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-31-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 32",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-32.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-32-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 33",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-33.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-33-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 34",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-34.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-34-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 35",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-35.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-35-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 36",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-36.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-36-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 37",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-37.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-37-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 38",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-38.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-38-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 39",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-39.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-39-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 40",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-40.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-40-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Spread 41",
+    "src": "../../assets/images/thesis-prototype-2/book/spread-41.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/spread-41-thumb.jpg",
+    "width": 2906,
+    "height": 2480
+  },
+  {
+    "label": "Back cover",
+    "src": "../../assets/images/thesis-prototype-2/book/back-cover.jpg",
+    "thumb": "../../assets/images/thesis-prototype-2/book/back-cover-thumb.jpg",
+    "width": 1453,
+    "height": 2480
+  }
+];
+        let currentImage = 0;
+        const display = document.getElementById("galleryDisplay");
+        const image = document.getElementById("galleryImage");
+        const placeholder = document.getElementById("galleryPlaceholder");
+        const counter = document.getElementById("galleryCounter");
+        const thumbnails = document.getElementById("galleryThumbnails");
+        const buttons = galleryPhotos.map((photo, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "gallery-thumbnail";
+            button.title = photo.label;
+            button.setAttribute("aria-label", `View ${photo.label}`);
+            button.style.setProperty("--scan-ratio", `${photo.width} / ${photo.height}`);
+            const thumb = document.createElement("img");
+            thumb.src = photo.thumb;
+            thumb.alt = "";
+            thumb.width = photo.width;
+            thumb.height = photo.height;
+            thumb.loading = "lazy";
+            button.appendChild(thumb);
+            button.addEventListener("click", () => showImage(index));
+            thumbnails.appendChild(button);
+            return button;
+        });
+
+        function showImage(index) {
+            currentImage = (index + galleryPhotos.length) % galleryPhotos.length;
+            const photo = galleryPhotos[currentImage];
+            image.src = photo.src;
+            image.alt = `Luck Book — ${photo.label}`;
+            display.setAttribute("aria-label", image.alt);
+            image.hidden = false;
+            placeholder.hidden = true;
+            counter.textContent = `${String(currentImage + 1).padStart(2, "0")} / ${galleryPhotos.length} — ${photo.label}`;
+            buttons.forEach((button, i) => {
+                const selected = i === currentImage;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", String(selected));
+            });
+            const stripRect = thumbnails.getBoundingClientRect();
+            const selectedRect = buttons[currentImage].getBoundingClientRect();
+            if (selectedRect.left < stripRect.left) {
+                thumbnails.scrollBy({ left: selectedRect.left - stripRect.left - 2, behavior: "smooth" });
+            } else if (selectedRect.right > stripRect.right) {
+                thumbnails.scrollBy({ left: selectedRect.right - stripRect.right + 2, behavior: "smooth" });
+            }
+        }
+        document.getElementById("galleryPrev").addEventListener("click", () => showImage(currentImage - 1));
+        document.getElementById("galleryNext").addEventListener("click", () => showImage(currentImage + 1));
+        document.querySelector('.result-gallery').addEventListener('keydown', (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                event.preventDefault();
+                showImage(currentImage + (event.key === 'ArrowRight' ? 1 : -1));
+            }
+        });
+        showImage(0);
+</script>
+<nav class="project-pagination" aria-label="Project navigation"><a href="../thesis-prototype-1/index.html"><small>← PREVIOUS PROJECT</small><strong>Thesis Prototype 1</strong></a><a href="../../index.html"><small>RETURN TO →</small><strong>Living Archive</strong></a></nav>
+<footer class="detail-footer"><span>LIVING ARCHIVE / GAHYUN NAM</span><a href="../../index.html">BACK TO ARCHIVE ↑</a></footer></main></body></html>
